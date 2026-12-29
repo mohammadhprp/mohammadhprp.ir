@@ -93,8 +93,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--focus); outline
 .icon-link > span { text-decoration-line: underline; text-decoration-style: dotted; text-decoration-color: var(--rule); text-decoration-thickness: 1px; text-underline-offset: .21em; }
 .icon-link:hover > span { text-decoration-color: currentColor; }
 .icon-link > svg { width: .98em; height: .98em; flex: none; }
-.employer-link { gap: .36em; align-items: center; }
-.employer-link img { width: 1.18em; height: 1.18em; object-fit: contain; flex: none; }
+.employer-link { display: inline; vertical-align: baseline; }
+.employer-link img { display: inline-block; width: 1.18em; height: 1.18em; object-fit: contain; vertical-align: -.2em; margin-inline-end: .36em; }
 .linkedin-icon { color: var(--linkedin); }
 .contact-line { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: .68em; row-gap: .42em; margin-top: clamp(36px, 5.3vh, 60px) !important; font-size: .97em; }
 .contact-lead { color: var(--secondary-ink); }
