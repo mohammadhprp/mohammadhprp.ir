@@ -4,19 +4,19 @@ import Image from "next/image";
 import { useEffect, useRef, useSyncExternalStore } from "react";
 import { FaGithub, FaLinkedin, FaMapMarkerAlt } from "react-icons/fa";
 import { FaXTwitter } from "react-icons/fa6";
-import { HiOutlineCodeBracket, HiOutlineEnvelope, HiOutlineXMark, HiOutlineFlag, HiOutlineCommandLine, HiOutlineArrowDownTray, HiOutlineLockClosed, HiOutlinePuzzlePiece } from "react-icons/hi2";
+import { HiOutlineEnvelope, HiOutlineXMark } from "react-icons/hi2";
 import { ThemeToggle } from "@/components/theme-toggle";
 
 const sections = ["intro", "work", "projects", "notes"] as const;
 type Section = (typeof sections)[number];
 
 const projects = [
-  { name: "BAM", description: "A fast, native download manager.", url: "https://github.com/mohammadhprp/bam", image: "/images/atelier/projects/bam.png", icon: HiOutlineArrowDownTray },
-  { name: "Vault", description: "A native Bitwarden client.", url: "https://github.com/mohammadhprp/vault", image: "/images/atelier/projects/vault.png", icon: HiOutlineLockClosed },
-  { name: "IDE", description: "A lightweight code viewer and editor.", url: "https://github.com/mohammadhprp/ide", icon: HiOutlineCodeBracket },
-  { name: "Emberwild", description: "A little living world to explore or simply watch.", url: "https://github.com/mohammadhprp/emberwild", image: "/images/atelier/projects/emberwild.png", icon: HiOutlinePuzzlePiece },
-  { name: "System Prompt", description: "Shared workflows for coding agents.", url: "https://github.com/mohammadhprp/system-prompt", icon: HiOutlineCommandLine },
-  { name: "IP-to-country flag", description: "A small open-source Filament table extension.", url: "https://github.com/mohammadhprp/filament-ip-to-country-flag-column", icon: HiOutlineFlag },
+  { name: "BAM", description: "A fast, native download manager.", url: "https://github.com/mohammadhprp/bam", image: "/images/atelier/projects/bam.png" },
+  { name: "Vault", description: "A native Bitwarden client.", url: "https://github.com/mohammadhprp/vault", image: "/images/atelier/projects/vault.png" },
+  { name: "IDE", description: "A lightweight code viewer and editor.", url: "https://github.com/mohammadhprp/ide", image: "/images/atelier/projects/ide.png" },
+  { name: "Emberwild", description: "A little living world to explore or simply watch.", url: "https://github.com/mohammadhprp/emberwild", image: "/images/atelier/projects/emberwild.png" },
+  { name: "System Prompt", description: "Shared workflows for coding agents.", url: "https://github.com/mohammadhprp/system-prompt", image: "/images/atelier/projects/system-prompt.svg" },
+  { name: "IP-to-country flag", description: "A small open-source Filament table extension.", url: "https://github.com/mohammadhprp/filament-ip-to-country-flag-column", image: "/images/atelier/projects/ip-flag.svg" },
 ];
 
 const career = [
@@ -79,10 +79,10 @@ function ContactLinks() {
 function ProjectList() {
   return (
     <ul className="project-list portfolio-projects">
-      {projects.map(({ name, description, url, image, icon: Icon }) => (
+      {projects.map(({ name, description, url, image }) => (
         <li key={name}>
           <a className="project-row" href={url} target="_blank" rel="noopener noreferrer">
-            {image ? <Image className="project-icon" src={image} alt="" width={36} height={36} unoptimized /> : <Icon className="project-icon fallback-project-icon" aria-hidden="true" />}
+            <Image className="project-icon" src={image} alt="" width={36} height={36} unoptimized />
             <span><span className="atelier-link project-name">{name}</span><span className="project-description">{description}</span></span>
           </a>
         </li>
@@ -167,7 +167,7 @@ export function Portfolio() {
       </main>
       <footer className="atelier-footer">
         <nav className="atelier-nav" aria-label="Portfolio sections">
-          <a href="#intro" className="coffee-link" aria-label="About me"><Image src="/images/atelier/coffee.png" alt="" width={31} height={40} unoptimized /></a>
+          <a href="#intro" className="coffee-link" aria-label="About me"><Image src="/images/atelier/coffee.png" alt="" width={32} height={42} unoptimized /></a>
           <span className="muted-dot nav-divider" aria-hidden="true">·</span>
           {sections.map((name, index) => <span className="nav-item" key={name}>
             {index > 0 && <span className="muted-dot nav-divider" aria-hidden="true">·</span>}
