@@ -1,56 +1,39 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useSyncExternalStore } from "react";
+import { HiOutlineMoon, HiOutlineSun } from "react-icons/hi2";
 
-import { Switch } from "@/components/ui/switch";
+const STORAGE_KEY = "theme";
+const CHANGE_EVENT = "portfolio-theme-change";
+let sessionTheme: "light" | "dark" = "light";
 
-const THEME_STORAGE_KEY = "theme";
+function getTheme() {
+  try { return window.localStorage.getItem(STORAGE_KEY) === "dark" ? "dark" : "light"; }
+  catch { return sessionTheme; }
+}
 
-function resolveInitialTheme(): boolean {
-  if (typeof window === "undefined") {
-    return false;
-  }
-
-  const stored = window.localStorage.getItem(THEME_STORAGE_KEY);
-  if (stored === "light" || stored === "dark") {
-    return stored === "dark";
-  }
-
-  return window.matchMedia("(prefers-color-scheme: dark)").matches;
+function subscribe(callback: () => void) {
+  window.addEventListener(CHANGE_EVENT, callback);
+  window.addEventListener("storage", callback);
+  return () => {
+    window.removeEventListener(CHANGE_EVENT, callback);
+    window.removeEventListener("storage", callback);
+  };
 }
 
 export function ThemeToggle() {
-  const [isMounted, setIsMounted] = useState(false);
-  const [isDark, setIsDark] = useState(false);
+  const theme = useSyncExternalStore(subscribe, getTheme, () => "light");
+  useEffect(() => { document.documentElement.dataset.theme = theme; }, [theme]);
 
-  useEffect(() => {
-    setIsMounted(true);
-    const prefersDark = resolveInitialTheme();
-    setIsDark(prefersDark);
-    document.documentElement.classList.toggle("dark", prefersDark);
-  }, []);
-
-  const handleCheckedChange = (checked: boolean) => {
-    setIsDark(checked);
-    const root = document.documentElement;
-    root.classList.toggle("dark", checked);
-    window.localStorage.setItem(THEME_STORAGE_KEY, checked ? "dark" : "light");
-  };
-
-  if (!isMounted) {
-    return (
-      <div
-        className="h-6 w-11 animate-pulse rounded-full bg-muted"
-        aria-hidden="true"
-      />
-    );
+  const dark = theme === "dark";
+  function toggle() {
+    const next = dark ? "light" : "dark";
+    sessionTheme = next;
+    try { window.localStorage.setItem(STORAGE_KEY, next); } catch { /* use the session preference */ }
+    window.dispatchEvent(new Event(CHANGE_EVENT));
   }
 
-  return (
-    <Switch
-      aria-label="Toggle dark mode"
-      checked={isDark}
-      onCheckedChange={handleCheckedChange}
-    />
-  );
+  return <button className="theme-toggle" type="button" aria-label={dark ? "Switch to light mode" : "Switch to dark mode"} aria-pressed={dark} onClick={toggle}>
+    {dark ? <HiOutlineSun aria-hidden="true" /> : <HiOutlineMoon aria-hidden="true" />}
+  </button>;
 }
