@@ -14,8 +14,8 @@ const projects = [
   { name: "BAM", description: "A fast, native download manager.", url: "https://github.com/mohammadhprp/bam", image: "/images/atelier/projects/bam.png" },
   { name: "Vault", description: "A native Bitwarden client.", url: "https://github.com/mohammadhprp/vault", image: "/images/atelier/projects/vault.png" },
   { name: "IDE", description: "A lightweight code viewer and editor.", url: "https://github.com/mohammadhprp/ide", image: "/images/atelier/projects/ide.png" },
-  { name: "Emberwild", description: "A little living world to explore or simply watch.", url: "https://github.com/mohammadhprp/emberwild", image: "/images/atelier/projects/emberwild.png" },
-  { name: "System Prompt", description: "Shared workflows for coding agents.", url: "https://github.com/mohammadhprp/system-prompt", image: "/images/atelier/projects/system-prompt.svg" },
+  { name: "Stack", description: "A CLI for managing skills and MCP servers across coding agents.", url: "https://github.com/mohammadhprp/stack", image: "/images/atelier/projects/stack.svg" },
+  { name: "Vorssaint Utils", description: "Contributor to an open-source macOS menu bar toolkit.", url: "https://github.com/vorssaint/vorssaint-utils", image: "/images/atelier/projects/vorssaint.png" },
   { name: "IP-to-country flag", description: "A small open-source Filament table extension.", url: "https://github.com/mohammadhprp/filament-ip-to-country-flag-column", image: "/images/atelier/projects/ip-flag.svg" },
 ];
 
