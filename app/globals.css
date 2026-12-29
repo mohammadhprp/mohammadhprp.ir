@@ -82,6 +82,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--focus); outline
 .atelier-copy h2 { font-size: 1.08em; font-weight: 650; margin: 1.55em 0 .4em; }
 .atelier-copy p { margin: 0; }
 .subtitle { font-size: 1.04em; font-weight: 400; line-height: 1.4; margin-top: 6px !important; }
+.subtitle .muted-dot { display: inline-block; vertical-align: -.075em; }
 .atelier-location { display: flex; align-items: center; gap: .38em; font-size: .79em; color: var(--secondary-ink); margin-top: 9px !important; }
 .location-icon { color: var(--accent-ink); font-size: .82em; flex: none; }
 .muted-dot { color: var(--quiet); font-weight: 400; }
